@@ -42,7 +42,7 @@ If a `pi-subagents` manager is detected without a compatible v1 context service,
 
 ## Verification
 
-Run typechecks, functional tests, host discovery, and fresh contract checks (all test `HOME` directories, settings, and goal pools stay isolated offline without live model calls):
+Run typechecks and functional tests (all test `HOME` directories, settings, and goal pools stay isolated offline without live model calls):
 
 ```bash
 npm run check
@@ -57,7 +57,7 @@ npm run check
 - Compared the exact SHA-512-recorded npm artifacts in `sources.json`; no packaged changelog. `extensions/goal.ts` remains the published entrypoint, but asynchronously loads `dist/shell.js` from the npm install; peers and Node floor are unchanged. `goal-shell.ts` installs the light profile and defers `goal-engine.ts` until goal work, a command, a tool, or RPC needs it. The facade waits for shell registrations and validates/attaches `schedule` and `claim` when the shell assigns `_goalCore`, before it restores the session or replays run events. Activity queries and stage guidance read the optional live core without forcing startup. Child registrations remain filter-only.
 - The seven native definitions move to `goal-tool-defs.ts`; `goal-startup.ts` owns the fixed task-dependent profile and lazy RPC transport. Do not restore `goal-tool-names.ts` or `goal-rpc-bootstrap.ts`. `goal-core-tools.ts` still returns compact `get_goal` text and separate `details.goal` / success-only `details.page`; lazy terminal rendering does not change those payloads. No router tool or argument migration.
 - **Shared Goal pool compatibility:** `goal-events.ts` adds best-effort `goal_cache_warning` events with goal ID and numeric `pct`, `prompt`, and `read` from `goal-cache-stats.ts` to the existing `goal_events.jsonl`. There is no prompt or trace text in the record and no new session entry written directly; the existing Claude Bridge retention path is unchanged. But `goal-detail.ts` serializes these rows into `get_goal(section="history")` tool results, which can be recorded in synced sessions. An explicitly synced goal pool also transfers the ledger itself: 0.35.6's `goal-ledger-validate.ts` rejects the new type and its `goal-ledger.ts` counts those lines as malformed on cold reads. Upgrade devices that share a Goal pool together. No sync fork code, defaults, or integrated baseline changed.
-- `tests/delegation.test.mjs` awaits the upstream installer and uses its eager test hook before inspecting `_goalCore`. The real Pi auditor fixture uses the same hook with an injected auditor. Both tests retain their original assertions. Sandbox checks passed for Goal (36 tests) and Subagents (31 tests), including the contract comparison and standalone production installation.
+- `tests/delegation.test.mjs` awaits the upstream installer and uses its eager test hook before inspecting `_goalCore`. The auditor is injected through the same hook. Both tests retain their original assertions. Sandbox checks passed for Goal (36 tests) and Subagents (31 tests), including the contract comparison and standalone production installation.
 
 ### 0.35.5 → 0.35.6 — owner approved
 

@@ -13,9 +13,9 @@ const jiti = createJiti(import.meta.url, {
   moduleCache: true,
   alias: { "@earendil-works/pi-ai": fileURLToPath(new URL("./fixtures/pi-ai.mjs", import.meta.url)) },
 });
-const root = fileURLToPath(new URL("../../", import.meta.url));
-const { createDelegationGuard } = await jiti.import(join(root, "pi-goal-x-lean/delegation.ts"));
-const upstream = fileURLToPath(new URL("../../../node_modules/", import.meta.url));
+const root = fileURLToPath(new URL("../", import.meta.url));
+const { createDelegationGuard } = await jiti.import(join(root, "delegation.ts"));
+const upstream = fileURLToPath(new URL("../node_modules/", import.meta.url));
 const { GoalScheduler } = await jiti.import(join(upstream, "pi-goal-x/extensions/goal-scheduler.ts"));
 const { GoalRuntime } = await jiti.import(join(upstream, "pi-goal-x/extensions/goal-runtime.ts"));
 const { newGoalScheduler } = await jiti.import(join(upstream, "pi-goal-x/extensions/goal-scheduler-state.ts"));
@@ -133,10 +133,9 @@ function blocked(h) {
 
 test("pinned upstream debug seam attaches; wrappers are narrow and missing seams are explicit", async t => {
   const { default: goal } = await jiti.import(join(upstream, "pi-goal-x/extensions/goal.ts"));
-  const manifest = JSON.parse(readFileSync(join(root, "../maintenance/manifest.json")));
-  for (const [packageName, id] of [["pi-goal-x", "pi-goal-x-lean"], ["@tintinweb/pi-subagents", "pi-subagents-lean"]]) {
-    assert.equal(JSON.parse(readFileSync(join(upstream, packageName, "package.json"))).version,
-      manifest.packages.find(entry => entry.id === id).upstreamVersion);
+  const pkg = JSON.parse(readFileSync(join(root, "package.json")));
+  for (const [name, pin] of [["pi-goal-x", pkg.dependencies["pi-goal-x"]], ["@gfgghgftgffg/pi-subagents-lean", pkg.devDependencies["@gfgghgftgffg/pi-subagents-lean"]], ["@tintinweb/pi-subagents", pkg.devDependencies["@tintinweb/pi-subagents"]]]) {
+    assert.equal(JSON.parse(readFileSync(join(upstream, name, "package.json"))).version, pin);
   }
   const h = harness(t, { attach: false, active: false });
   const tools = [];
@@ -457,7 +456,7 @@ test("only full terminal result consumption releases holds, including real saved
   }
   // Use the published runtime's actual saved-record fallback, not just a
   // hand-written result fixture. It returns text with no structured details.
-  const { createSubagentsFacade } = await jiti.import(join(root, "pi-subagents-lean/index.ts"));
+  const { createSubagentsFacade } = await jiti.import(join(upstream, "@gfgghgftgffg/pi-subagents-lean/index.ts"));
   const tools = [], noop = () => undefined;
   createSubagentsFacade()(new Proxy({ registerTool: tool => tools.push(tool), events: { on: noop, emit: noop }, getFlag: noop }, {
     get: (target, key) => key in target ? target[key] : noop,
