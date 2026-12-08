@@ -1,0 +1,60 @@
+{
+  "name": "pi-goal-x-lean",
+  "version": "0.1.12",
+  "type": "module",
+  "description": "Lean tool metadata over the complete pi-goal-x runtime; preserves goal tools, commands, scheduling and auditing.",
+  "license": "MIT",
+  "author": "gfgghgftgffg",
+  "contributors": [
+    {
+      "name": "pi-goal-x contributors",
+      "url": "https://github.com/tmonk/pi-goal-x"
+    }
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Squirreljetpack/pi-goal-x-lean.git"
+  },
+  "homepage": "https://github.com/Squirreljetpack/pi-goal-x-lean#readme",
+  "bugs": {
+    "url": "https://github.com/Squirreljetpack/pi-goal-x-lean/issues"
+  },
+  "keywords": [
+    "pi-package",
+    "pi-extension",
+    "goal",
+    "token-efficient"
+  ],
+  "files": [
+    "index.ts",
+    "integration.ts",
+    "router.ts",
+    "delegation.ts",
+    "README.md",
+    "README.zh-CN.md",
+    "MAINTENANCE.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "check": "npm run typecheck && npm test"
+  },
+  "dependencies": {
+    "pi-goal-x": "0.36.0"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-ai": ">=1.7.0 <2.0.0",
+    "@earendil-works/pi-coding-agent": ">=1.7.0 <2.0.0",
+    "@earendil-works/pi-tui": ">=1.7.0 <2.0.0",
+    "typebox": "^1.3.11"
+  },
+  "pi": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}
